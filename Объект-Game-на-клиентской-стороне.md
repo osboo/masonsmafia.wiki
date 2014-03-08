@@ -1,4 +1,3 @@
-#Формат данных объекта Game на клиентской стороне
 'date': timestamp
 
 'role': 'citizen' может быть sheriff, mafia, don
