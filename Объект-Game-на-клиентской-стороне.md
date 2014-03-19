@@ -1,6 +1,6 @@
-`date`: timestamp
+`date`: **timestamp**
 
-`role`: `citizen` может быть `sheriff`, `mafia`, `don`
+`role`: **citizen** может быть **sheriff**, **mafia**, **don**
 
 `rating`: double value
 
