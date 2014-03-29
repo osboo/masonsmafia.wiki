@@ -1,10 +1,10 @@
+`id`: Сквозной порядковый номер
+
 `date`: **timestamp**
 
 `role`: **citizen** может быть **sheriff**, **mafia**, **don**
 
 `rating`: **double value**
-
-`maxPossibleRating`: **double value**. Константа в зависимости от формулы рейтинга
 
 `win`: **1** - выиграл, **0** - проиграл
 
