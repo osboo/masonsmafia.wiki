@@ -29,12 +29,21 @@ masons.tomsk.ru www.masons.tomsk.ru
         if cpu usage (system) > 30% then alert
         if cpu usage (wait) > 20% then alert
 
+        check process nginx with pidfile /var/run/nginx.pid
+        start program = "/etc/init.d/nginx start"
+        stop  program = "/etc/init.d/nginx stop"
+        if failed host 127.0.0.1 port 80 then restart
+        if cpu is greater than 40% for 2 cycles then alert
+        if cpu > 60% for 5 cycles then restart 
+        if 5 restarts within 5 cycles then alert
+
     check host node with address 127.0.0.1
-    	start "/sbin/start masonsapp"
-    	stop "/sbin/stop masonsapp"
-    	if failed host 127.0.0.1 port 3000 protocol http    
-    		then restart
-    		if 5 restarts within 5 cycles then alert
+	start "/sbin/start masonsapp"
+	stop "/sbin/stop masonsapp"
+	if failed host 127.0.0.1 port 3000 protocol http
+		then restart
+		if 5 restarts within 5 cycles then alert 
+
 
 ## Upstart config
     #/etc/init/masonsapp.conf
