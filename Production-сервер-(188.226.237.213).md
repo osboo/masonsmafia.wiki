@@ -10,7 +10,8 @@ masons.tomsk.ru:3000
 * sudo apt-get install monit 
 
 ## node
-` set daemon 120
+  set daemon 120
+
   set logfile /var/log/monit.log
 
   <smtp is not public>
@@ -23,19 +24,30 @@ masons.tomsk.ru:3000
 подключен доступ из сети для монита
 
   check system masons.tomsk.ru
+
     if loadavg (1min) > 4 then alert
+
     if loadavg (5min) > 2 then alert
+
     if memory usage > 75% then alert
+
     if swap usage > 25% then alert
+
     if cpu usage (user) > 70% then alert
+
     if cpu usage (system) > 30% then alert
+
     if cpu usage (wait) > 20% then alert
 
-   check host node with address 127.0.0.1
-	start "/sbin/start masonsapp"
-	stop "/sbin/stop masonsapp"
-	if failed host 127.0.0.1 port 3000 protocol http
-		then restart
-		if 5 restarts within 5 cycles then alert 
 
-`
+   check host node with address 127.0.0.1
+
+	start "/sbin/start masonsapp"
+
+	stop "/sbin/stop masonsapp"
+
+	if failed host 127.0.0.1 port 3000 protocol http
+
+		then restart
+
+		if 5 restarts within 5 cycles then alert 
