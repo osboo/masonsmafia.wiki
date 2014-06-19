@@ -9,7 +9,7 @@ masons.tomsk.ru www.masons.tomsk.ru
  * phpmyadmin
  * monit
 
-## monit node
+## monit
     set daemon 120
     set logfile /var/log/monit.log
     <smtp is not public>
@@ -29,20 +29,30 @@ masons.tomsk.ru www.masons.tomsk.ru
         if cpu usage (system) > 30% then alert
         if cpu usage (wait) > 20% then alert
 
+    # nginx
     check process nginx with pidfile /var/run/nginx.pid
         start program = "/etc/init.d/nginx start"
         stop  program = "/etc/init.d/nginx stop"
         if failed host 127.0.0.1 port 80 then restart
         if cpu is greater than 40% for 2 cycles then alert
         if cpu > 60% for 5 cycles then restart 
-        if 5 restarts within 5 cycles then alert
+        if 5 restarts within 5 cycles then timeout
 
+    # mysql
+    check process mysqld with pidfile /var/run/mysqld/mysqld.pid
+        group database
+        start program = "/etc/init.d/mysql start"
+        stop program = "/etc/init.d/mysql stop"
+        if failed host 127.0.0.1 port 3306 then restart
+        if 5 restarts within 5 cycles then timeout
+
+    #node
     check host node with address 127.0.0.1
 	start "/sbin/start masonsapp"
 	stop "/sbin/stop masonsapp"
 	if failed host 127.0.0.1 port 3000 protocol http
 		then restart
-		if 5 restarts within 5 cycles then alert 
+		if 5 restarts within 5 cycles then timeout
 
 
 ## Upstart config
