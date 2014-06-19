@@ -29,7 +29,7 @@ masons.tomsk.ru www.masons.tomsk.ru
         if cpu usage (system) > 30% then alert
         if cpu usage (wait) > 20% then alert
 
-        check process nginx with pidfile /var/run/nginx.pid
+    check process nginx with pidfile /var/run/nginx.pid
         start program = "/etc/init.d/nginx start"
         stop  program = "/etc/init.d/nginx stop"
         if failed host 127.0.0.1 port 80 then restart
