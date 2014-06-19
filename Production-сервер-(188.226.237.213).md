@@ -48,11 +48,10 @@ masons.tomsk.ru www.masons.tomsk.ru
 
     #node
     check host node with address 127.0.0.1
-	start "/sbin/start masonsapp"
-	stop "/sbin/stop masonsapp"
-	if failed host 127.0.0.1 port 3000 protocol http
-		then restart
-		if 5 restarts within 5 cycles then timeout
+        start "/sbin/start masonsapp"
+        stop "/sbin/stop masonsapp"
+        if failed host 127.0.0.1 port 3000 protocol http then restart
+        if 5 restarts within 5 cycles then timeout
 
 
 ## Upstart config
