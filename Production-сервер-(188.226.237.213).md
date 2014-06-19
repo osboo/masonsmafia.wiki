@@ -10,7 +10,7 @@ masons.tomsk.ru:3000
 * sudo apt-get install monit 
 
 ## node
-  set daemon 120
+` set daemon 120
   set logfile /var/log/monit.log
 
   <smtp is not public>
@@ -38,3 +38,4 @@ masons.tomsk.ru:3000
 		then restart
 		if 5 restarts within 5 cycles then alert 
 
+`
