@@ -1,13 +1,13 @@
-# DNS: 
-
+# DNS
 masons.tomsk.ru:3000
+
+# Развёртывание
 
 установлено согласно [инструкции](https://github.com/osboo/masonsmafia#%D0%A0%D0%B0%D0%B7%D0%B2%D1%91%D1%80%D1%82%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0)
 
-Ставили:
-
-* sudo apt-get install git
-* sudo apt-get install monit 
+Также ставили:
+ * phpmyadmin
+ * monit
 
 ## monit node
     set daemon 120
@@ -35,4 +35,17 @@ masons.tomsk.ru:3000
     	if failed host 127.0.0.1 port 3000 protocol http    
     		then restart
     		if 5 restarts within 5 cycles then alert
+
+## Upstart config
+    #/etc/init/masonsapp.conf
+    description "Masons mafia statistics Node"
+    author "osboo"
+
+    start on startup
+    stop on shutdown
+
+    script
+            cd /home/masons/masonsmafia
+	    coffee -c src/ && coffee -c -o src/static/js src/client && coffee src/server/app.coffee >> log.txt 2>&1
+    end script
 
