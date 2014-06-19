@@ -49,3 +49,49 @@ masons.tomsk.ru:3000
 	    coffee -c src/ && coffee -c -o src/static/js src/client && coffee src/server/app.coffee >> log.txt 2>&1
     end script
 
+## Nginx
+    upstream masons.tomsk.ru {
+        server 127.0.0.1:3000;
+    }
+
+    # the nginx server instance
+    server {
+        listen 0.0.0.0:80;
+        server_name masons.tomsk.ru www.masons.tomsk.ru;
+        access_log /var/log/nginx/masonsapp.log;
+        error_log /var/log/nginx/masons.tomsk.ru debug;
+
+        location ~ /\. {
+	    deny all;
+        }
+
+        location / {
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header Host $http_host;
+          proxy_set_header X-NginX-Proxy true;
+
+          proxy_pass http://masons.tomsk.ru/;
+          proxy_redirect off;
+        }
+
+        location /css/ {
+            root /home/masons/masonsmafia/src/static;
+        }
+
+        location /js/ {
+            root /home/masons/masonsmafia/src/static;
+        }
+
+        location /json/ {
+            root /home/masons/masonsmafia/src/static;
+        }
+
+        location /fonts/ {
+            root /home/masons/masonsmafia/src/static;
+        }
+
+        location /img/ {
+            root /home/masons/masonsmafia/src/static;
+        }
+     }
