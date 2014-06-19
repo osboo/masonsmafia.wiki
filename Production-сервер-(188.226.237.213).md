@@ -1,5 +1,5 @@
 # DNS
-masons.tomsk.ru:3000
+masons.tomsk.ru www.masons.tomsk.ru
 
 # Развёртывание
 
