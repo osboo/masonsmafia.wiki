@@ -3,7 +3,15 @@ masons.tomsk.ru www.masons.tomsk.ru
 
 # Развёртывание
 Завели пользователя _masons_ всё делаем из под него.
-Есть X11.
+
+Есть X11:
+ * на сервере в _/etc/ssh/sshd_config_ выставить `X11Forwarding yes`
+ * убедиться что на сервере есть xauth:
+
+_____
+    masons@masons:~$ which xauth
+    /usr/bin/xauth
+     
 
 Установлено согласно [инструкции](https://github.com/osboo/masonsmafia#%D0%A0%D0%B0%D0%B7%D0%B2%D1%91%D1%80%D1%82%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0)
 
@@ -115,5 +123,3 @@ masons.tomsk.ru www.masons.tomsk.ru
             root /home/masons/masonsmafia/src/static;
         }
      }
-
-Все нужные приложения вынесены в сервис _masonsapp_ 
