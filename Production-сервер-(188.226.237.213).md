@@ -16,18 +16,18 @@ _____
 Установлено согласно [инструкции](https://github.com/osboo/masonsmafia#%D0%A0%D0%B0%D0%B7%D0%B2%D1%91%D1%80%D1%82%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0)
 
 Также ставили:
- * phpmyadmin
+ * ~~phpmyadmin~~
  * monit
 
-## phpmyadmin
-Включается на время когда надо поработать с базой.
+## ~~phpmyadmin~~
+~~Включается на время когда надо поработать с базой.~~
 
-Апач настроен на прослушивание 81 порта специально ради phpmyadmin (http://www.masons.tomsk.ru:81/phpmyadmin).
+~~Апач настроен на прослушивание 81 порта специально ради phpmyadmin (http://www.masons.tomsk.ru:81/phpmyadmin).~~
 
 В базе заведен пользователь _masons_ (прошит в исходниках).
 Рабочая БД называется _masons_
 
-В обычном режиме работает только MySQL, апач и phpmyadmin отключены.
+В обычном режиме работает только MySQL~~, апач и phpmyadmin отключены~~.
 
 ## monit
     set daemon 120
